@@ -1,0 +1,93 @@
+=====================================================================
+  VISION - HOW TO RUN
+  Biometric proximity lock + shoulder-surfing privacy shield
+=====================================================================
+
+REQUIREMENTS (install once)
+---------------------------
+  1. Windows 10 or 11 with a webcam.
+  2. Python 3.12 (or 3.11) 64-bit from python.org
+       -> tick "Add python.exe to PATH" during install.
+  (No Visual Studio / C++ compiler needed.)
+
+
+FIRST-TIME SETUP (3 steps)
+--------------------------
+  STEP 1  Double-click  setup.bat
+          (Safe to re-run any time: it rebuilds the environment from scratch.)
+          Creates the .venv folder, installs everything and downloads the
+          face models (about 5 min).
+          It should end with "Setup complete".
+
+  STEP 2  Double-click  enroll.bat
+          Sit at your desk in normal lighting. After a 3-second countdown,
+          follow the prompts for about 10 seconds:
+              CENTER -> LEFT -> RIGHT -> LOOK DOWN AT KEYBOARD
+          The first run downloads the free face model (about 15 MB).
+          Optional: run "enroll.bat --apply-threshold" to auto-tune the
+          threshold in config.json.
+
+  STEP 3  Double-click  run.bat
+          A "V" icon appears in the system tray, next to the clock
+          (click the ^ arrow if it's hidden).
+
+
+DAILY USE
+---------
+  Start VISION ............ run.bat           (silent, tray only)
+  Start with live logs .... run_console.bat   (for debugging and tuning)
+  Stop VISION ............. tray icon -> Exit VISION
+  Re-enroll your face ..... tray icon -> Run face enrollment...
+  Change settings ......... edit config.json, then tray -> Reload config
+
+
+TRAY ICON COLORS
+----------------
+  GREEN  = monitoring
+  YELLOW = paused / not enrolled / camera error (VISION will never auto-lock)
+  RED    = someone is looking over your shoulder, you're away, or locked
+
+
+HOTKEYS
+-------
+  Ctrl+Alt+S ............ Turn monitoring ON / OFF (OFF = camera fully off)
+  Ctrl+Alt+Shift+L ...... PANIC LOCK: minimize everything, mute, lock Windows
+  Ctrl+Alt+Shift+K ...... EMERGENCY KILL: remove all hooks and overlays,
+                          release the camera, quit immediately
+
+
+WHAT IT DOES
+------------
+  * You leave your desk -> a 5 s countdown starts in the corner of the screen
+    -> media pauses at 2 s -> at 5 s a dark "VISION - AWAY" curtain covers
+    the screen and the keyboard is blocked.
+  * You come back and look at the camera -> curtain lifts instantly,
+    NO PASSWORD needed.
+  * If anyone presses a key / moves the mouse, an unknown face looks at the
+    screen, or you're gone more than 2 minutes -> the real Windows lock
+    screen comes on and your PIN/password is required.
+  * Someone appears next to you -> after about 1 s, dark shields cover windows
+    like Terminal, VS Code, Bank, Private, password managers...
+    They disappear 1.5 s after the person leaves.
+  * From the real Windows lock screen, unlock normally with your PIN or
+    password; monitoring resumes.
+  * Want the old behavior (straight to the Windows lock)? In config.json set
+    "lock_mode": "windows".
+  * While the curtain is up, the keyboard (hotkeys included) is blocked. Just
+    look at the camera, or press any key to go to the Windows lock.
+
+
+IF ANYTHING GOES WRONG
+----------------------
+  1. Press Ctrl+Alt+Shift+K   (emergency kill)
+  2. Or double-click kill.bat (same thing from outside the app)
+  3. Last resort: Task Manager -> Details -> end "pythonw.exe"
+  VISION only ever uses the normal Windows lock screen, so your
+  PIN/password always works. Shields are click-through and never block input.
+
+  Locks while you're sitting there? Re-enroll, or lower
+  "similarity_threshold" in config.json (e.g. 0.42 -> 0.37).
+
+  Logs: data\logs\vision.log
+  Full documentation: README.md
+=====================================================================

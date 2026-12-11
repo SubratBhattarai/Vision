@@ -1,0 +1,19 @@
+# VISION core dependencies - exact, verified lock.
+# Resolved against PyPI for Windows x64 + CPython 3.11 AND 3.12 using prebuilt wheels only
+# (pip --only-binary=:all:), so nothing is ever compiled. Use setup.bat to install.
+# Optional extras (audio control, liveness) live in requirements-optional.txt.
+#
+# GPU (optional, install exactly ONE onnxruntime package):
+#   NVIDIA CUDA 12:  .venv\Scripts\python -m pip uninstall -y onnxruntime && .venv\Scripts\python -m pip install onnxruntime-gpu==1.32.0
+#   Any DX12 GPU:    .venv\Scripts\python -m pip uninstall -y onnxruntime && .venv\Scripts\python -m pip install onnxruntime-directml==1.24.4
+
+numpy==1.26.4
+opencv-contrib-python==4.10.0.84
+onnxruntime==1.32.0
+onnx==1.19.0
+protobuf==4.25.9
+PySide6-Essentials==6.12.1
+pywin32==312
+keyboard==0.13.5
+pystray==0.19.5
+Pillow==13.0.0

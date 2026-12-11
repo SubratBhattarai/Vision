@@ -1,0 +1,10 @@
+# VISION optional extras - installed by setup.bat; a failure here never breaks VISION.
+# Verified together with requirements.txt for Windows x64 + CPython 3.11 / 3.12 (wheels only).
+
+# Hard mute on panic + "is audio playing?" check before sending the media key.
+pycaw==20260927
+comtypes==1.5.0
+psutil==7.2.2
+
+# Liveness (blink) anti-spoofing check. Last release with the Face Mesh API; needs numpy<2 (locked above).
+mediapipe==0.10.21
